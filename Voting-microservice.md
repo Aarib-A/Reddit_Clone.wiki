@@ -330,5 +330,39 @@ Date: Mon, 09 Mar 2020 22:09:00 GMT
 }
 ```
 ```
+curl -i -X POST -H "Content-Type: application/json" -d '{"list": [1200, 787]}' http://127.0.0.1:5000/sort
+HTTP/1.0 200 OK
+Content-Type: application/json
+Content-Length: 696
+Server: Werkzeug/1.0.0 Python/3.6.9
+Date: Mon, 09 Mar 2020 22:26:27 GMT
 
+{
+  "results": [
+    {
+      "Owner_ID": 1,
+      "comm_name": "weebs",
+      "date": "2020-03-08 01:54:47.039908",
+      "downvotes": 1,
+      "karma": 4,
+      "owner_name": "Mike",
+      "post_body": "BC Raphtalia is best waifu",
+      "post_id": 787,
+      "post_title": "Why Sheild Hero is good?",
+      "upvotes": 5
+    },
+    {
+      "Owner_ID": 9000,
+      "comm_name": "gaming",
+      "date": "2020-03-08 02:01:35.184508",
+      "downvotes": 1,
+      "karma": 2,
+      "owner_name": "Just some guy",
+      "post_body": "the original COD:MW is still alot better than the reboot.",
+      "post_id": 1200,
+      "post_title": "Good taste",
+      "upvotes": 3
+    }
+  ]
+}
 ```
