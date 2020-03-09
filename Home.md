@@ -1,13 +1,120 @@
 Welcome to the Reddit_Clone wiki!
 
 Regarding Posting microservice:
+
 requirement 1 - create new Post  [FAILED]
 
 
-`curl -i -X POST -H "Content-Type: application/json" -d '{"post_id" : 1, "owner_name" : "Just some guy", "post_title" : "Relatable to every weeb", "post_body" : "Darth Vader: Your feelings for her are not real.\nStarkiller: THEY ARE TO ME.", "owner_id" : 9000}' http://127.0.0.1:5000/r/weebs/submit
+```
+curl -i -X POST -H "Content-Type: application/json" -d '{"post_id" : 1, "owner_name" : "Just some guy", "post_title" : "Relatable to every weeb", "post_body" : "Darth Vader: Your feelings for her are not real.\nStarkiller: THEY ARE TO ME.", "owner_id" : 9000}' http://127.0.0.1:5000/r/weebs/submit
 
 Reddit_Clone/reddit_clone.py", line 113, in preparing_reddite_post
     row_id = insert_into_posts(conn, tupl)
   File "/mnt/c/Users/AR-LEGION-LAPTOP/Documents/GitHub/Reddit_Clone/reddit_clone.py", line 75, in insert_into_posts
     cur.execute(sql, task)
-sqlite3.OperationalError: disk I/O error`
+sqlite3.OperationalError: disk I/O error
+```
+
+
+requirement 2 - deleting and existing Post [PASSED]
+```
+curl -i http://127.0.0.1:5000/r/all
+HTTP/1.0 200 OK
+Content-Type: application/json
+Content-Length: 1067
+Server: Werkzeug/1.0.0 Python/3.6.9
+Date: Mon, 09 Mar 2020 20:08:52 GMT
+
+{
+  "posts": [
+    {
+      "Owner_ID": 1,
+      "comm_name": "weebs",
+      "date": "2020-03-08 01:54:47.039908",
+      "downvotes": 1,
+      "karma": 4,
+      "owner_name": "Mike",
+      "post_body": "BC Raphtalia is best waifu",
+      "post_id": 787,
+      "post_title": "Why Sheild Hero is good?",
+      "upvotes": 5
+    },
+    {
+      "Owner_ID": 9000,
+      "comm_name": "weebs",
+      "date": "2020-03-08 01:57:45.491327",
+      "downvotes": 0,
+      "karma": 2,
+      "owner_name": "Just some guy",
+      "post_body": "There are not games starring Spike Speagle, we the fans demand it.",
+      "post_id": 800,
+      "post_title": "issues with anime games",
+      "upvotes": 2
+    },
+    {
+      "Owner_ID": 9000,
+      "comm_name": "gaming",
+      "date": "2020-03-08 02:01:35.184508",
+      "downvotes": 0,
+      "karma": 1,
+      "owner_name": "Just some guy",
+      "post_body": "the original COD:MW is still alot better than the reboot.",
+      "post_id": 1200,
+      "post_title": "Good taste",
+      "upvotes": 1
+    }
+  ]
+}
+```
+```
+ curl -i -X POST http://127.0.0.1:5000/r/post/800/del
+HTTP/1.0 302 FOUND
+Content-Type: text/html; charset=utf-8
+Content-Length: 209
+Location: http://127.0.0.1:5000/
+Server: Werkzeug/1.0.0 Python/3.6.9
+Date: Mon, 09 Mar 2020 20:16:04 GMT
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to target URL: <a href="/">/</a>.  If not click the link.
+```
+```
+ curl -i http://127.0.0.1:5000/r/all
+HTTP/1.0 200 OK
+Content-Type: application/json
+Content-Length: 694
+Server: Werkzeug/1.0.0 Python/3.6.9
+Date: Mon, 09 Mar 2020 20:16:26 GMT
+
+{
+  "posts": [
+    {
+      "Owner_ID": 1,
+      "comm_name": "weebs",
+      "date": "2020-03-08 01:54:47.039908",
+      "downvotes": 1,
+      "karma": 4,
+      "owner_name": "Mike",
+      "post_body": "BC Raphtalia is best waifu",
+      "post_id": 787,
+      "post_title": "Why Sheild Hero is good?",
+      "upvotes": 5
+    },
+    {
+      "Owner_ID": 9000,
+      "comm_name": "gaming",
+      "date": "2020-03-08 02:01:35.184508",
+      "downvotes": 0,
+      "karma": 1,
+      "owner_name": "Just some guy",
+      "post_body": "the original COD:MW is still alot better than the reboot.",
+      "post_id": 1200,
+      "post_title": "Good taste",
+      "upvotes": 1
+    }
+  ]
+}
+```
+
