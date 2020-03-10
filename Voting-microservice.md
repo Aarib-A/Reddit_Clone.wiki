@@ -47,7 +47,7 @@ Date: Mon, 09 Mar 2020 21:39:52 GMT
 }
 ```
 ```
- curl -i -X PUT http://127.0.0.1:5000/r/gaming/posts/1200/karma/**increment**
+ curl -i -X PUT http://127.0.0.1:5000/r/gaming/posts/1200/karma/increment
 HTTP/1.0 200 OK
 Content-Type: application/json
 Content-Length: 996
@@ -143,7 +143,7 @@ Date: Mon, 09 Mar 2020 21:46:24 GMT
 }
 ```
 ```
-curl -i -X PUT http://127.0.0.1:5000/r/gaming/posts/1200/karma/****decrement****
+curl -i -X PUT http://127.0.0.1:5000/r/gaming/posts/1200/karma/decrement
 HTTP/1.0 200 OK
 Content-Type: application/json
 Content-Length: 996
